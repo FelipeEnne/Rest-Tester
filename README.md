@@ -70,6 +70,19 @@ bin/rails test
 
 ## Auditoria de dependências
 
+Para atualizar a base de avisos de segurança e auditar as gems travadas no
+`Gemfile.lock`, execute:
+
 ```bash
 bundle exec bundler-audit check --update
 ```
+
+Se a auditoria encontrar uma vulnerabilidade, consulte a versão corrigida
+indicada no resultado e atualize somente a gem afetada, respeitando as
+restrições do `Gemfile`:
+
+```bash
+bundle update nome-da-gem
+```
+
+Depois, repita a auditoria e execute os testes (`bin/rails test`).
